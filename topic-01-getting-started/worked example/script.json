@@ -1,0 +1,113 @@
+{
+  "topic": "Getting Started with Python",
+  "role": "worked-example",
+  "variant": "worked-example.walkthrough",
+  "target_duration_seconds": 240,
+  "problem_statement": "Store two quiz scores in variables and print whether the second attempt beat the first.",
+  "gate_title": "Build it: did you improve?",
+  "gate_desc": "Watch a complete program get built line by line — variables and a comparison — then run real Python in your browser.",
+  "voice_settings": { "stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": true },
+  "segments": [
+    {
+      "id": "seg_01",
+      "kind": "narration",
+      "scene": "title",
+      "eyebrow": "Worked Example",
+      "heading": "Did your second attempt <em>beat</em> the first?",
+      "sub": "We'll store two quiz scores, compare them, and print the verdict.",
+      "narration": "Let's put variables and comparisons to work. The task: a student takes a quiz twice. We'll store both scores, then have the program tell us whether the second attempt beat the first. We'll build it one line at a time.",
+      "est_seconds": 19
+    },
+    {
+      "id": "seg_02",
+      "kind": "narration",
+      "scene": "code_grid",
+      "eyebrow": "Step 1 · First score",
+      "caption": "Store the first attempt in a variable.",
+      "code": [
+        { "text": "first = 72", "hl": true }
+      ],
+      "active_line": 0,
+      "expr": "first → <span class='res'>72</span>",
+      "narration": "Step one. We store the first attempt in a variable called first. A single equals sign assigns the value seventy-two to the name. That's our starting point.",
+      "est_seconds": 18
+    },
+    {
+      "id": "seg_03",
+      "kind": "narration",
+      "scene": "code_grid",
+      "eyebrow": "Step 2 · Second score",
+      "caption": "Store the second attempt the same way.",
+      "code": [
+        { "text": "first  = 72" },
+        { "text": "second = 88", "hl": true }
+      ],
+      "active_line": 1,
+      "expr": "second → <span class='res'>88</span>",
+      "narration": "Step two. The same student tries again and scores eighty-eight. We store that in a second variable. Now the program is holding both values at once, each under its own name.",
+      "est_seconds": 18
+    },
+    {
+      "id": "seg_04",
+      "kind": "narration",
+      "scene": "code_grid",
+      "eyebrow": "Step 3 · Compare",
+      "caption": "<code>&gt;</code> asks: is <code>second</code> bigger than <code>first</code>?",
+      "code": [
+        { "text": "first  = 72" },
+        { "text": "second = 88" },
+        { "text": "improved = second > first", "hl": true }
+      ],
+      "active_line": 2,
+      "expr": "second > first → <span class='res'>True</span>",
+      "narration": "Step three, the heart of the program. We compare the two with the greater-than operator: is second bigger than first? Eighty-eight is more than seventy-two, so the answer is True. We store that boolean in a variable called improved, so we can use the decision later.",
+      "est_seconds": 26
+    },
+    {
+      "id": "seg_05",
+      "kind": "narration",
+      "scene": "code_grid",
+      "eyebrow": "Step 4 · Report it",
+      "caption": "Print the boolean result for the user to see.",
+      "code": [
+        { "text": "first  = 72" },
+        { "text": "second = 88" },
+        { "text": "improved = second > first" },
+        { "text": "print('Improved?', improved)", "hl": true }
+      ],
+      "active_line": 3,
+      "expr": "output: <span class='res'>Improved? True</span>",
+      "narration": "Step four. We print the result so a person can read it. print shows the label, then the value of improved — which is True. Run this program and it announces: Improved? True. Four short lines, and we've stored data and made a real decision.",
+      "est_seconds": 24
+    },
+    {
+      "id": "seg_06",
+      "kind": "interactive",
+      "widget": "pyodide_cell",
+      "scene": "code_live",
+      "eyebrow": "Your turn — real Python",
+      "caption": "Change the scores and run it. This is actual Python running in your browser.",
+      "prompt": "Change the two scores and run it — this is real Python executing right here. Try making first bigger than second and watch the answer flip. Press Continue when you're done.",
+      "narration": "Now it's your turn, for real. The code below actually runs Python, right in your browser. Change the two scores — try making the first attempt the higher one — and run it. Watch the True flip to False. Experiment freely, then press continue when you're ready.",
+      "est_seconds": 14,
+      "config": {
+        "starter_code": "first = 72\nsecond = 88\n\nimproved = second > first\nprint('Improved?', improved)",
+        "hint": "Try first = 90 and run again — now second > first is False."
+      }
+    },
+    {
+      "id": "seg_07",
+      "kind": "narration",
+      "scene": "recap",
+      "eyebrow": "Recap",
+      "heading": "What this program taught us",
+      "recap_points": [
+        "<strong>Variables</strong> hold each piece of data: <code>first</code>, <code>second</code>.",
+        "A <strong>comparison</strong> turns two values into a decision: <code>second &gt; first</code> → <code>True</code>.",
+        "Store the boolean, then <code>print()</code> it to report the result."
+      ],
+      "narration": "Let's lock it in. We used variables to hold each score. We used a comparison to turn those two numbers into a single yes-or-no decision. And we stored that boolean, then printed it to report the result. That store-compare-report pattern is the backbone of almost every program. Next, practice it yourself.",
+      "est_seconds": 24
+    }
+  ]
+}

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basic Control Structures — Learning Portal</title>
+  <link rel="stylesheet" href="learning-experience/css/styles.css">
+  <link rel="stylesheet" href="learning-experience/css/player.css">
+</head>
+<body>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-kicker">Python Fundamentals · Module 1</div>
+        <div class="brand-title">Basic Control Structures</div>
+        <div class="brand-sub">Topic 2 · Unified learning portal · <a href="../index.html" style="color:var(--text-3)">all topics ↗</a></div>
+      </div>
+
+      <div>
+        <div class="arc-progress"><div class="arc-progress-fill" id="arc-progress-fill"></div></div>
+        <div class="arc-progress-label" id="arc-progress-label">0% complete</div>
+      </div>
+
+      <nav class="arc-nav" id="arc-nav"></nav>
+
+      <div class="sidebar-foot">
+        Interactive script-driven videos<br>
+        generated with ElevenLabs narration<br>
+        Adaptive practice powered by 2PL IRT
+      </div>
+    </aside>
+
+    <main class="main">
+      <div id="step-content"></div>
+    </main>
+  </div>
+
+  <script src="learning-experience/js/items.js"></script>
+  <script src="learning-experience/js/irt.js"></script>
+  <script src="learning-experience/js/practice.js"></script>
+  <script src="learning-experience/js/player-engine.js"></script>
+
+  <script>
+  // ════════════════════════════════════════════════════════════════════
+  // PORTAL APP — Basic Control Structures
+  // Arc: 1 motivation · 2 concept explainer · 3 worked example ·
+  //      4 adaptive practice · 5 flashcards · 6 recap · 7 cheatsheet
+  // ════════════════════════════════════════════════════════════════════
+  const App = (() => {
+
+    const STEPS = [
+      { id: "motivation", label: "Why input & logic matter", kind: "player",
+        base: "motivation video",
+        file: "control_structures.py — motivation",
+        gateBadge: "Control Structures · Motivation",
+        gateTitle: "Every app asks you questions",
+        gateDesc: "A 90-second hook: how interactive programs listen to users and react.",
+        lead: "Interactive video — scrub the progress bar, click the segment timeline, or use space / ← / → on your keyboard." },
+      { id: "concept", label: "Input, indexing & logic", kind: "player",
+        base: "concept explainer",
+        file: "control_structures.py — concept explainer",
+        gateBadge: "Control Structures · Concept Explainer",
+        gateTitle: "The four pieces",
+        gateDesc: "A 3-minute walk-through with two spots where you predict the answer yourself.",
+        lead: "This video pauses twice for you to predict an answer — then press Continue." },
+      { id: "worked", label: "Worked example", kind: "player",
+        base: "worked example",
+        file: "control_structures.py — worked example",
+        gateBadge: "Control Structures · Worked Example",
+        gateTitle: "Does your name start with a vowel?",
+        gateDesc: "Watch a complete program get built line by line, then run <strong>real Python in your browser</strong>.",
+        lead: "Watch input, indexing, and boolean logic combine into one program. At the end you get a live Python cell — real code running in your browser." },
+      { id: "practice", label: "Adaptive practice", kind: "practice" },
+      { id: "flashcards", label: "Flashcards", kind: "flashcards" },
+      { id: "recap", label: "Recap", kind: "player",
+        base: "recap video",
+        file: "control_structures.py — recap",
+        gateBadge: "Control Structures · Recap",
+        gateTitle: "Everything you learned, in two minutes",
+        gateDesc: "One quick pass over the five takeaways, with a final prediction to lock it in.",
+        lead: "A 2-minute interactive recap — it pauses once for a final prediction before the takeaways.",
+        extra: `
+          <div class="recap-points">
+            <h3>The five takeaways</h3>
+            <ol>
+              <li><code>input()</code> pauses and returns what the user types — always a <strong>string</strong>.</li>
+              <li>Strings are indexed from <strong>0</strong>; <code>s[-1]</code> counts from the end.</li>
+              <li><code>True</code> and <code>False</code> are the two <strong>boolean</strong> values.</li>
+              <li>Comparisons (<code>==</code>, <code>&gt;</code>, <code>&lt;</code>) return a boolean.</li>
+              <li><code>and</code> / <code>or</code> / <code>not</code> combine booleans into decisions.</li>
+            </ol>
+          </div>` },
+      { id: "cheatsheet", label: "Cheatsheet (keep this!)", kind: "cheatsheet" },
+    ];
+
+    const STORAGE_KEY = "py-t2-progress";
+
+    let currentStep = 0;
+    let completed = new Set();
+    let activePlayer = null;
+
+    function saveProgress() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...completed])); } catch (e) {} }
+    function loadProgress() {
+      try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) completed = new Set(JSON.parse(raw)); } catch (e) {}
+    }
+
+    function goTo(i) { currentStep = Math.max(0, Math.min(STEPS.length - 1, i)); render(); }
+    function goToId(id) { const i = STEPS.findIndex(s => s.id === id); if (i >= 0) goTo(i); }
+    function markComplete(i, advance = true) {
+      completed.add(STEPS[i].id); saveProgress();
+      if (advance && i < STEPS.length - 1) goTo(i + 1); else render();
+    }
+
+    function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+    function render() {
+      if (activePlayer) { activePlayer.destroy(); activePlayer = null; }
+      renderSidebar();
+      renderStep();
+      window.scrollTo({ top: 0 });
+    }
+
+    function renderSidebar() {
+      const nav = document.getElementById("arc-nav");
+      nav.innerHTML = STEPS.map((s, i) => `
+        <button class="nav-step ${i === currentStep ? "active" : ""} ${completed.has(s.id) ? "done" : ""}"
+                onclick="App.goTo(${i})">
+          <span class="nav-dot">${completed.has(s.id) ? "✓" : i + 1}</span>
+          <span class="nav-label">${s.label}</span>
+        </button>`).join("");
+      const pct = Math.round((completed.size / STEPS.length) * 100);
+      document.getElementById("arc-progress-fill").style.width = pct + "%";
+      document.getElementById("arc-progress-label").textContent = pct + "% complete";
+    }
+
+    function renderStep() {
+      const main = document.getElementById("step-content");
+      const step = STEPS[currentStep];
+
+      switch (step.kind) {
+        case "player": {
+          main.innerHTML = `
+            <div class="step-head">
+              <div class="step-kicker">Step ${currentStep + 1} · Interactive video</div>
+              <h2>${step.label}</h2>
+              <p class="step-lead">${step.lead}</p>
+            </div>
+            <div class="player-mount"></div>
+            <p class="player-note">Striped marks on the segment timeline are interactive moments. The step is marked complete automatically when the video finishes — or mark it yourself below.</p>
+            ${step.extra || ""}
+            <button class="btn-primary step-done-btn" onclick="App.markComplete(${currentStep})">Mark complete & continue →</button>`;
+          activePlayer = createPlayer(main.querySelector(".player-mount"), step.base, {
+            fileLabel: step.file,
+            gateBadge: step.gateBadge,
+            gateTitle: step.gateTitle,
+            gateDesc: step.gateDesc,
+            onFinish: () => { completed.add(step.id); saveProgress(); renderSidebar(); },
+          });
+          break;
+        }
+        case "practice": {
+          main.innerHTML = `
+            <div class="step-head">
+              <div class="step-kicker">Step ${currentStep + 1} · Practice session</div>
+            </div>
+            <div class="practice-hint">Stuck on syntax? The <strong>cheatsheet</strong> is one click away — bottom-right corner. Using a reference is a skill, not a cheat.</div>
+            <div id="practice-root"></div>`;
+          Practice.renderIntro();
+          break;
+        }
+        case "flashcards": {
+          completed.add("practice"); saveProgress(); renderSidebar();
+          renderFlashcards(main);
+          break;
+        }
+        case "cheatsheet": { renderCheatsheet(main); break; }
+      }
+    }
+
+    // ── Cheatsheet ───────────────────────────────────────────────────
+    function cheatsheetCardsHTML() {
+      return `
+        <div class="cs-grid2">
+          <section class="cs-card">
+            <h3>input()</h3>
+            <pre class="q-code">name = input('Your name: ')
+# program pauses, user types,
+# name now holds their TEXT
+
+age = int(input('Age: '))
+# wrap in int() to get a number</pre>
+            <div class="cs-note">input() always returns a <strong>string</strong>. Convert with <code>int(...)</code> or <code>float(...)</code> before doing maths or numeric comparisons.</div>
+          </section>
+
+          <section class="cs-card">
+            <h3>String indexing</h3>
+            <pre class="q-code">s = 'hello'
+
+s[0]    # 'h'  — first
+s[1]    # 'e'
+s[-1]   # 'o'  — last
+s[-2]   # 'l'  — second to last</pre>
+            <div class="cs-note">Positions start at <strong>0</strong>. Negative indices count from the end. <code>s[len-1]</code> and <code>s[-1]</code> are the same character.</div>
+          </section>
+
+          <section class="cs-card">
+            <h3>Booleans &amp; comparisons</h3>
+            <pre class="q-code">a == b    # equal to
+a != b    # not equal to
+a >  b    # greater than
+a <  b    # less than
+a >= b    # greater or equal
+a <= b    # less or equal</pre>
+            <div class="cs-note">Each comparison returns a <strong>bool</strong>: <code>True</code> or <code>False</code>.</div>
+          </section>
+
+          <section class="cs-card">
+            <h3>Logical operators</h3>
+            <pre class="q-code">A and B   # True only if BOTH true
+A or  B   # True if EITHER is true
+not A     # flips True ↔ False
+
+x > 3 and x < 10   # in range
+not is_open        # the opposite</pre>
+            <div class="cs-note"><strong>and</strong> needs both, <strong>or</strong> needs one, <strong>not</strong> flips. Combine them to express any condition.</div>
+          </section>
+
+          <section class="cs-card">
+            <h3>Truth tables</h3>
+            <pre class="q-code">and:  T and T = T   T and F = F
+      F and T = F   F and F = F
+
+or:   T or  T = T   T or  F = T
+      F or  T = T   F or  F = F
+
+not:  not T = F     not F = T</pre>
+            <div class="cs-note">Read these out loud a few times — they become second nature fast.</div>
+          </section>
+
+          <section class="cs-card">
+            <h3>Common patterns</h3>
+            <pre class="q-code">first = name[0].lower()
+is_vowel = first in 'aeiou'
+
+last_char = msg[-1]
+is_question = msg[-1] == '?'
+
+n = int(input('n: '))
+ok = n >= 1 and n <= 10</pre>
+            <div class="cs-note">Grab a character, test it, combine conditions — the recipe behind most interactive checks.</div>
+          </section>
+        </div>`;
+    }
+
+    function renderCheatsheet(main) {
+      main.innerHTML = `
+        <div class="step-head">
+          <div class="step-kicker">Step ${currentStep + 1} · Your revision reference</div>
+          <h2>Input, Strings &amp; Boolean Logic — Cheatsheet</h2>
+          <p class="step-lead">This is your take-away artifact. Bookmark it, print it, come back to it whenever you need a quick syntax check. It's also available anytime from the button in the corner.</p>
+        </div>
+        ${cheatsheetCardsHTML()}
+        <button class="btn-primary step-done-btn" onclick="App.markComplete(${currentStep}, false)">Finish topic ✓</button>`;
+    }
+
+    function toggleDrawer() {
+      document.getElementById("cs-drawer").classList.toggle("open");
+      document.getElementById("cs-drawer-backdrop").classList.toggle("on");
+    }
+    function initDrawer() {
+      const drawer = document.createElement("div");
+      drawer.innerHTML = `
+        <button class="cs-fab" onclick="App.toggleDrawer()" title="Open cheatsheet">≡ Cheatsheet</button>
+        <div class="cs-drawer-backdrop" id="cs-drawer-backdrop" onclick="App.toggleDrawer()"></div>
+        <aside class="cs-drawer" id="cs-drawer">
+          <div class="cs-drawer-head">
+            <strong>Quick reference</strong>
+            <button class="cs-drawer-close" onclick="App.toggleDrawer()">✕</button>
+          </div>
+          <div class="cs-drawer-body">${cheatsheetCardsHTML()}</div>
+        </aside>`;
+      document.body.appendChild(drawer);
+    }
+
+    // ── Flashcards ───────────────────────────────────────────────────
+    const FLASHCARDS = [
+      { front: "input()", back: "Pauses the program and waits for the user to type. Returns whatever they type as a STRING." },
+      { front: "index", back: "The position number of a character in a string. Zero-based: the first character is at index 0." },
+      { front: "negative index", back: "Counts from the end. s[-1] is the last character, s[-2] the second-to-last." },
+      { front: "boolean", back: "A value that is either True or False — the result of every comparison." },
+      { front: "True / False", back: "The two boolean values. Capitalised, no quotes. They drive every decision a program makes." },
+      { front: "and", back: "Logical operator: the result is True only when BOTH sides are true." },
+      { front: "or", back: "Logical operator: the result is True when EITHER side is true." },
+      { front: "not", back: "Logical operator: flips the value. not True is False; not False is True." },
+      { front: "==", back: "Comparison: equal to. Tests whether two values are the same. (One = assigns; two == tests.)" },
+      { front: "!=", back: "Comparison: not equal to. True when the two values differ." },
+      { front: ">  and  <", back: "Greater than and less than. >= and <= add 'or equal to'. Each returns a boolean." },
+      { front: "s = 'hello'\ns[0] → ?", back: "'h' — index 0 is the first character.", mono: true },
+      { front: "s = 'hello'\ns[-1] → ?", back: "'o' — index -1 is the last character.", mono: true },
+      { front: "True and False → ?", back: "False — 'and' needs BOTH sides true.", mono: true },
+      { front: "not False → ?", back: "True — 'not' flips the value.", mono: true },
+    ];
+
+    let fcIndex = 0, fcFlipped = false;
+
+    function renderFlashcards(main) {
+      const card = FLASHCARDS[fcIndex];
+      main.innerHTML = `
+        <div class="step-head">
+          <div class="step-kicker">Step ${currentStep + 1} · Flashcards · ${fcIndex + 1} of ${FLASHCARDS.length}</div>
+          <h2>Vocabulary &amp; code prediction</h2>
+          <p class="step-lead">Click the card to flip it. Say the answer out loud before flipping — retrieval is the point.</p>
+        </div>
+        <div class="fc-stage">
+          <div class="fc-card ${fcFlipped ? "flipped" : ""}" onclick="App.fcFlip()">
+            <div class="fc-face fc-front ${card.mono ? "fc-mono" : ""}">${esc(card.front)}</div>
+            <div class="fc-face fc-back">${esc(card.back)}</div>
+          </div>
+        </div>
+        <div class="fc-controls">
+          <button class="btn-secondary" onclick="App.fcPrev()" ${fcIndex === 0 ? "disabled" : ""}>← Prev</button>
+          <span class="fc-dots">${FLASHCARDS.map((_, i) => `<span class="fc-dot ${i === fcIndex ? "on" : ""}"></span>`).join("")}</span>
+          <button class="btn-secondary" onclick="App.fcNext()" ${fcIndex === FLASHCARDS.length - 1 ? "disabled" : ""}>Next →</button>
+        </div>
+        <button class="btn-primary step-done-btn" onclick="App.markComplete(${currentStep})">Mark complete & continue →</button>`;
+    }
+    function fcFlip() { fcFlipped = !fcFlipped; renderStep(); }
+    function fcNext() { if (fcIndex < FLASHCARDS.length - 1) { fcIndex++; fcFlipped = false; renderStep(); } }
+    function fcPrev() { if (fcIndex > 0) { fcIndex--; fcFlipped = false; renderStep(); } }
+
+    document.addEventListener("keydown", e => { if (activePlayer) activePlayer.kb(e); });
+
+    function init() { loadProgress(); initDrawer(); render(); }
+
+    return { init, goTo, goToId, markComplete, toggleDrawer, fcFlip, fcNext, fcPrev };
+  })();
+
+  document.addEventListener("DOMContentLoaded", App.init);
+  </script>
+
+</body>
+</html>

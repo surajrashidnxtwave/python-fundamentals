@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive video</title>
+<link rel="stylesheet" href="../learning-experience/css/styles.css">
+<link rel="stylesheet" href="../learning-experience/css/player.css">
+<style>
+  html,body{height:100%}
+  body{display:flex;align-items:center;justify-content:center;padding:2vmin;overflow:hidden}
+  .stage-wrap{width:min(1040px,96vw)}
+</style>
+</head>
+<body>
+  <div class="stage-wrap"><div class="player-mount" id="mount"></div></div>
+  <script src="../learning-experience/js/player-engine.js"></script>
+  <script>
+    (async () => {
+      let meta = {};
+      try { meta = await (await fetch('script.json', { cache: 'no-store' })).json(); } catch (e) {}
+      const role = (meta.role || 'video').replace(/(^|[-_])(\w)/g, (m, s, c) => (s ? ' ' : '') + c.toUpperCase());
+      document.title = `${meta.topic || 'Python'} — ${role}`;
+      const player = createPlayer(document.getElementById('mount'), '.', {
+        fileLabel: `${(meta.topic || 'python').toLowerCase().replace(/\s+/g, '_')}.py — ${(meta.role || 'video')}`,
+        gateBadge: `${meta.topic || 'Python'} · ${role}`,
+        gateTitle: meta.gate_title || role,
+        gateDesc: meta.gate_desc || 'Press play. Scrub the bar, click the timeline, or use space / ← / → on your keyboard. Serve over HTTP so audio can load.',
+      });
+      document.addEventListener('keydown', e => player.kb(e));
+    })();
+  </script>
+</body>
+</html>

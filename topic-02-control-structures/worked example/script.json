@@ -1,0 +1,115 @@
+{
+  "topic": "Basic Control Structures",
+  "role": "worked-example",
+  "variant": "worked-example.walkthrough",
+  "target_duration_seconds": 240,
+  "problem_statement": "Ask the user for their name, check whether the first letter is a vowel, and print a message.",
+  "gate_title": "Build it: vowel check",
+  "gate_desc": "Watch a complete program get built line by line — input, indexing, and boolean logic — then run real Python in your browser.",
+  "voice_settings": { "stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": true },
+  "segments": [
+    {
+      "id": "seg_01",
+      "kind": "narration",
+      "scene": "title",
+      "eyebrow": "Worked Example",
+      "heading": "Does your name start with a <em>vowel?</em>",
+      "sub": "We'll take a name, grab its first letter, and decide with boolean logic.",
+      "narration": "Let's bring all four pieces together. The task: ask the user for their name, check whether the first letter is a vowel, and print a friendly message either way. We'll build it one line at a time.",
+      "est_seconds": 18
+    },
+    {
+      "id": "seg_02",
+      "kind": "narration",
+      "scene": "code_grid",
+      "eyebrow": "Step 1 · Get the name",
+      "caption": "<code>input()</code> waits, then hands back what the user typed.",
+      "code": [
+        { "text": "name = input('Your name: ')", "hl": true }
+      ],
+      "active_line": 0,
+      "expr": "user types Ava → name holds <span class='res'>'Ava'</span>",
+      "narration": "Step one. We use input to ask for the name. The program pauses, the user types — let's say Ava — and that text is stored in the variable name. Everything that follows works on whatever they typed.",
+      "est_seconds": 19
+    },
+    {
+      "id": "seg_03",
+      "kind": "narration",
+      "scene": "code_grid",
+      "eyebrow": "Step 2 · First letter",
+      "caption": "Index <strong>0</strong> is the first character.",
+      "code": [
+        { "text": "name = input('Your name: ')" },
+        { "text": "first = name[0].lower()", "hl": true }
+      ],
+      "active_line": 1,
+      "grid": { "word": "Ava", "reveal_index": true, "highlight": [0], "pointer": 0 },
+      "expr": "name[0] → 'A',  .lower() → <span class='res'>'a'</span>",
+      "narration": "Step two. We reach in and grab the first character with bracket zero. For Ava that's capital A. We also call lower, which turns it into lowercase a — that way our check works whether they typed an uppercase or lowercase letter.",
+      "est_seconds": 23
+    },
+    {
+      "id": "seg_04",
+      "kind": "narration",
+      "scene": "code_grid",
+      "eyebrow": "Step 3 · Is it a vowel?",
+      "caption": "<code>in</code> asks: is this character one of the vowels? → a boolean.",
+      "code": [
+        { "text": "name = input('Your name: ')" },
+        { "text": "first = name[0].lower()" },
+        { "text": "is_vowel = first in 'aeiou'", "hl": true }
+      ],
+      "active_line": 2,
+      "expr": "'a' in 'aeiou' → <span class='res'>True</span>",
+      "narration": "Step three, the decision. We ask a true-or-false question with the in operator: is the first letter one of the characters in the string a-e-i-o-u? For lowercase a, yes — so is_vowel holds the boolean True. One small expression turns a letter into a yes-or-no answer.",
+      "est_seconds": 25
+    },
+    {
+      "id": "seg_05",
+      "kind": "narration",
+      "scene": "code_grid",
+      "eyebrow": "Step 4 · React",
+      "caption": "<code>if / else</code> picks the message based on the boolean.",
+      "code": [
+        { "text": "if is_vowel:", "hl": true },
+        { "text": "    print(name + ' starts with a vowel!')" },
+        { "text": "else:" },
+        { "text": "    print(name + ' starts with a consonant.')" }
+      ],
+      "active_line": 0,
+      "expr": "is_vowel is True → <span class='res'>Ava starts with a vowel!</span>",
+      "narration": "Step four. We use if and else to react. If is_vowel is True, we print that the name starts with a vowel. Otherwise, the else branch runs and we print consonant. Because Ava gave us True, the program prints: Ava starts with a vowel. Input, indexing, a boolean, and a decision — the whole toolkit in one little program.",
+      "est_seconds": 26
+    },
+    {
+      "id": "seg_06",
+      "kind": "interactive",
+      "widget": "pyodide_cell",
+      "scene": "code_live",
+      "eyebrow": "Your turn — real Python",
+      "caption": "Change the name and run it. This is actual Python running in your browser.",
+      "prompt": "Change the name on the first line and run it — this is real Python executing right here. Try a name starting with a consonant and watch the message flip. Press Continue when you're done.",
+      "narration": "Now it's your turn, for real. This code actually runs Python in your browser. We've set the name directly instead of calling input, so it runs without waiting. Change the name, try one that starts with a consonant, and watch the message flip. Experiment, then press continue when you're ready.",
+      "est_seconds": 15,
+      "config": {
+        "starter_code": "name = 'Ava'   # try 'Ben', 'Omar', 'Zoe'\n\nfirst = name[0].lower()\nis_vowel = first in 'aeiou'\n\nif is_vowel:\n    print(name + ' starts with a vowel!')\nelse:\n    print(name + ' starts with a consonant.')",
+        "hint": "Vowels are a, e, i, o, u. Try name = 'Ben' — first letter 'b' is not in 'aeiou'."
+      }
+    },
+    {
+      "id": "seg_07",
+      "kind": "narration",
+      "scene": "recap",
+      "eyebrow": "Recap",
+      "heading": "What this program taught us",
+      "recap_points": [
+        "<code>input()</code> gets text from the user — always a <strong>string</strong>.",
+        "<code>name[0]</code> reads the first character; <code>.lower()</code> normalises the case.",
+        "<code>first in 'aeiou'</code> asks a yes/no question → a <strong>boolean</strong>.",
+        "<code>if / else</code> turns that boolean into an action."
+      ],
+      "narration": "Let's lock it in. We used input to get text from the user. We used indexing to grab the first character, and lower to handle the case. We asked a true-or-false question with the in operator. And we used if and else to turn that boolean into an action. Take input, read it, test it, react — that's the shape of every interactive program. Next, practice it yourself.",
+      "est_seconds": 26
+    }
+  ]
+}

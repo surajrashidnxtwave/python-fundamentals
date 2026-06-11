@@ -1,0 +1,139 @@
+{
+  "topic": "Getting Started with Python",
+  "role": "concept-explainer",
+  "variant": "concept-explainer.whiteboard",
+  "target_duration_seconds": 180,
+  "learning_objective": "Create variables, recognise Python's core data types, and use comparison operators to produce boolean results.",
+  "gate_title": "Variables, types & comparisons",
+  "gate_desc": "A 3-minute walk-through of the three building blocks, with two spots where you predict the answer yourself.",
+  "voice_settings": { "stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": true },
+  "segments": [
+    {
+      "id": "seg_01",
+      "kind": "narration",
+      "scene": "title",
+      "eyebrow": "Concept · Getting Started",
+      "heading": "Three building blocks of <em>every</em> program.",
+      "sub": "Variables to store data, data types to describe it, and comparisons to make decisions.",
+      "narration": "Let's build your foundation from three pieces: variables, which store data; data types, which describe what kind of data it is; and comparison operators, which let a program make decisions. We'll take them one at a time.",
+      "est_seconds": 17
+    },
+    {
+      "id": "seg_02",
+      "kind": "narration",
+      "scene": "code_grid",
+      "eyebrow": "1 · Variables",
+      "caption": "<code>=</code> means <strong>assign</strong>: put the value on the right into the name on the left.",
+      "code": [
+        { "text": "age = 21", "hl": true }
+      ],
+      "active_line": 0,
+      "expr": "age → <span class='res'>21</span>",
+      "narration": "First, variables. A variable is a name that holds a value. We create one with a single equals sign. Read it right to left: take the value twenty-one, and store it in the name age. The equals sign here doesn't mean equal — it means assign. From now on, wherever we write age, Python sees twenty-one.",
+      "est_seconds": 22
+    },
+    {
+      "id": "seg_03",
+      "kind": "narration",
+      "scene": "code_grid",
+      "eyebrow": "2 · Data types",
+      "caption": "Every value has a <strong>type</strong> — Python tracks it for you.",
+      "code": [
+        { "text": "age   = 21          # int   — whole number", "hl": true },
+        { "text": "price = 4.99        # float — decimal" },
+        { "text": "name  = 'Alex'      # str   — text" },
+        { "text": "is_ok = True        # bool  — True / False" }
+      ],
+      "active_line": 0,
+      "narration": "Second, data types. Every value is a kind of thing. Twenty-one is an int — a whole number. Four point nine nine is a float — a number with a decimal. Alex, in quotes, is a string — text. And True is a bool — a value that's either True or False. You don't declare the type; Python reads the value and tracks it automatically.",
+      "est_seconds": 26
+    },
+    {
+      "id": "seg_04",
+      "kind": "narration",
+      "scene": "code_grid",
+      "eyebrow": "3 · Comparison operators",
+      "caption": "Comparisons ask a question and answer with <code>True</code> or <code>False</code>.",
+      "code": [
+        { "text": "7 > 3       # greater than      → True", "hl": true },
+        { "text": "10 == 10    # equal to          → True" },
+        { "text": "5 < 2       # less than         → False" },
+        { "text": "4 != 4      # not equal to      → False" }
+      ],
+      "active_line": 0,
+      "narration": "Third, comparison operators. These ask a question about two values and answer with a boolean. Seven greater than three is True. Ten equal to ten — written with a double equals — is True. Five less than two is False. And four not-equal to four, written exclamation-equals, is False. There are also greater-or-equal and less-or-equal. Each one produces True or False.",
+      "est_seconds": 28
+    },
+    {
+      "id": "seg_05",
+      "kind": "interactive",
+      "widget": "predict",
+      "scene": "code_grid",
+      "eyebrow": "Quick check",
+      "caption": "Predict the result before you reveal.",
+      "code": [
+        { "text": "x = 8" },
+        { "text": "x > 5", "hl": true }
+      ],
+      "active_line": 1,
+      "prompt": "x = 8 — what is x > 5?",
+      "narration": "Quick check. x holds eight. What does x greater than five evaluate to? Pick your answer, then reveal.",
+      "est_seconds": 11,
+      "config": {
+        "question": "x = 8 — what is x > 5 ?",
+        "options": ["True", "False", "8", "Error"],
+        "correct_index": 0,
+        "explanation": "x is 8, and 8 > 5 is true, so the comparison evaluates to the boolean True."
+      }
+    },
+    {
+      "id": "seg_06",
+      "kind": "narration",
+      "scene": "code_grid",
+      "eyebrow": "= vs ==",
+      "caption": "One equals <strong>assigns</strong>; two equals <strong>compares</strong>.",
+      "code": [
+        { "text": "x = 10      # assign: store 10 in x", "hl": true },
+        { "text": "x == 10     # compare: is x equal to 10? → True" }
+      ],
+      "active_line": 0,
+      "narration": "One last thing that trips up every beginner: the difference between one equals and two. A single equals assigns — it stores ten in x. A double equals compares — it asks, is x equal to ten, and answers True or False. Mixing them up is the most common early mistake, so say it in your head: one to set, two to test.",
+      "est_seconds": 24
+    },
+    {
+      "id": "seg_07",
+      "kind": "interactive",
+      "widget": "predict",
+      "scene": "code_grid",
+      "eyebrow": "Quick check",
+      "caption": "Which line stores a value?",
+      "code": [
+        { "text": "a = 3" },
+        { "text": "b == 3" }
+      ],
+      "prompt": "Which line assigns a value to a variable?",
+      "narration": "One more. Of these two lines, which one stores a value into a variable? Think about one equals versus two, then choose.",
+      "est_seconds": 11,
+      "config": {
+        "question": "Which line ASSIGNS a value to a variable?",
+        "options": ["a = 3", "b == 3", "Both of them", "Neither"],
+        "correct_index": 0,
+        "explanation": "a = 3 uses a single equals, which assigns 3 to a. b == 3 uses double equals — that compares, it doesn't store anything."
+      }
+    },
+    {
+      "id": "seg_08",
+      "kind": "narration",
+      "scene": "recap",
+      "eyebrow": "Recap",
+      "heading": "The three building blocks",
+      "recap_points": [
+        "A <strong>variable</strong> stores a value: <code>age = 21</code> (single <code>=</code> assigns).",
+        "Every value has a <strong>type</strong>: <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>.",
+        "<strong>Comparisons</strong> (<code>==</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>!=</code>) return <code>True</code> or <code>False</code>."
+      ],
+      "narration": "Let's pull it together. A variable stores a value, created with a single equals. Every value has a type — int, float, string, or bool. And comparison operators ask a question about two values and answer with True or False. Next, you'll watch these work together in a real program.",
+      "est_seconds": 24
+    }
+  ]
+}

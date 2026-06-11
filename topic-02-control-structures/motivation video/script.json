@@ -1,0 +1,69 @@
+{
+  "topic": "Basic Control Structures",
+  "role": "motivation",
+  "variant": "motivation-video.real-world-app",
+  "target_duration_seconds": 90,
+  "gate_title": "Why input & logic matter",
+  "gate_desc": "A 90-second hook: every app you use asks you questions — let's learn how to build that.",
+  "voice_settings": { "stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": true },
+  "segments": [
+    {
+      "id": "seg_01",
+      "kind": "narration",
+      "scene": "title",
+      "eyebrow": "Basic Control Structures",
+      "heading": "Every app you use <em>asks you questions.</em>",
+      "sub": "A quiz game. A sign-up form. A chatbot. They all listen to you — then decide what to do.",
+      "narration": "Every app you use is asking you questions. A quiz game asks for your answer. A sign-up form asks for your name. A chatbot waits for your message. Interactive programs all do the same thing: they listen to the user, then decide what to do next. Let's learn how to build that.",
+      "est_seconds": 19
+    },
+    {
+      "id": "seg_02",
+      "kind": "narration",
+      "scene": "code_grid",
+      "eyebrow": "Listening to the user",
+      "caption": "<code>input()</code> pauses the program and waits for the user to type.",
+      "code": [
+        { "text": "name = input('Your name: ')", "hl": true },
+        { "text": "print('Hi ' + name + '!')" }
+      ],
+      "active_line": 0,
+      "narration": "Here's the magic word: input. When Python reaches it, the program stops and waits for the user to type something. Whatever they type comes back as text, which we store in a variable. Then we can greet them by name — a personalized hello, built in two lines.",
+      "est_seconds": 19
+    },
+    {
+      "id": "seg_03",
+      "kind": "narration",
+      "scene": "code_grid",
+      "eyebrow": "Reacting with logic",
+      "caption": "Pick a character, ask a yes/no question, decide.",
+      "code": [
+        { "text": "first = name[0]" },
+        { "text": "is_vowel = first in 'aeiou'", "hl": true }
+      ],
+      "active_line": 1,
+      "narration": "But listening is only half of it. To react, the program reaches into that text — grabbing, say, the first letter — and asks true-or-false questions about it. Is the first letter a vowel? That answer drives what happens next. Input, plus a little logic, is how software responds to you.",
+      "est_seconds": 18
+    },
+    {
+      "id": "seg_04",
+      "kind": "narration",
+      "scene": "title",
+      "eyebrow": "The toolkit",
+      "heading": "Input. Indexing. <em>Boolean logic.</em>",
+      "sub": "Three small tools that, together, make a program feel alive.",
+      "narration": "So that's our toolkit for this topic: taking input, reaching into text with indexing, and asking true-or-false questions with boolean logic. Three small tools that together make a program feel alive.",
+      "est_seconds": 15
+    },
+    {
+      "id": "seg_05",
+      "kind": "narration",
+      "scene": "title",
+      "eyebrow": "Let's begin",
+      "heading": "Let's make a program that <em>responds.</em>",
+      "sub": "By the end you'll write code that asks a question and reacts to the answer.",
+      "narration": "Stick with it, and by the end you'll write a program that asks a question and reacts to the answer — just like the apps you use every day. Let's get started.",
+      "est_seconds": 14
+    }
+  ]
+}

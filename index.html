@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python Programming Fundamentals — Module 1</title>
+  <link rel="stylesheet" href="topic-01-getting-started/learning-experience/css/styles.css">
+  <style>
+    .course-wrap { max-width: 920px; margin: 0 auto; padding: clamp(2rem, 6vw, 5rem) clamp(1.4rem, 5vw, 3rem); }
+    .course-kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); }
+    .course-title { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin: 0.5rem 0 0.6rem; }
+    .course-sub { color: var(--text-2); max-width: 60ch; font-size: 1.02rem; }
+    .course-meta { display: flex; gap: 0.8rem; margin: 1.6rem 0 2.4rem; flex-wrap: wrap; }
+    .course-pill { font-size: 0.78rem; color: var(--text-2); background: var(--bg-card); border: 1px solid var(--line-soft); border-radius: 999px; padding: 0.35rem 0.9rem; }
+    .topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 1.2rem; }
+    .topic-card {
+      display: block; text-decoration: none; color: inherit;
+      background: var(--bg-card); border: 1px solid var(--line-soft); border-radius: var(--radius-lg);
+      padding: 1.5rem 1.6rem; transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+    }
+    .topic-card:hover { transform: translateY(-3px); border-color: var(--blue); box-shadow: 0 14px 40px rgba(0,0,0,0.4); }
+    .tc-num { font-family: "JetBrains Mono", monospace; font-size: 0.78rem; color: var(--teal); font-weight: 600; }
+    .tc-title { font-size: 1.3rem; font-weight: 750; letter-spacing: -0.01em; margin: 0.3rem 0 0.5rem; }
+    .tc-desc { color: var(--text-2); font-size: 0.92rem; line-height: 1.6; }
+    .tc-arc { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.1rem; }
+    .tc-step { font-size: 0.68rem; color: var(--text-3); border: 1px solid var(--line-soft); border-radius: 6px; padding: 0.15rem 0.5rem; }
+    .tc-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 1.2rem; }
+    .tc-prog-track { flex: 1; height: 6px; background: var(--line-soft); border-radius: 3px; overflow: hidden; margin-right: 0.9rem; }
+    .tc-prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--teal), var(--blue)); border-radius: 3px; }
+    .tc-prog-label { font-size: 0.74rem; color: var(--text-3); white-space: nowrap; }
+    .tc-cta { font-weight: 650; color: var(--blue); font-size: 0.9rem; }
+    .course-foot { margin-top: 3rem; font-size: 0.78rem; color: var(--text-3); line-height: 1.8; border-top: 1px solid var(--line-soft); padding-top: 1.2rem; }
+  </style>
+</head>
+<body>
+  <div class="course-wrap">
+    <div class="course-kicker">Python Programming Fundamentals</div>
+    <h1 class="course-title">Module 1 · Introduction to Python</h1>
+    <p class="course-sub">Two topics, each a complete 8-step learning experience: motivation, concept explainer, worked example, adaptive practice, flashcards, recap, and a take-away cheatsheet. Interactive script-driven videos with narration, real Python in the browser, and IRT-adaptive practice.</p>
+
+    <div class="course-meta">
+      <span class="course-pill">2 topics</span>
+      <span class="course-pill">8 interactive videos</span>
+      <span class="course-pill">Adaptive practice · 2PL IRT</span>
+      <span class="course-pill">Static site — no build step</span>
+    </div>
+
+    <div class="topic-grid">
+      <a class="topic-card" href="topic-01-getting-started/index.html">
+        <div class="tc-num">Topic 1</div>
+        <div class="tc-title">Getting Started with Python</div>
+        <div class="tc-desc">Programming basics: variables, data types, variable assignment, and comparison operators. Store a value, compare it, and make a decision.</div>
+        <div class="tc-arc">
+          <span class="tc-step">Motivation</span><span class="tc-step">Concept</span><span class="tc-step">Worked example</span>
+          <span class="tc-step">Practice</span><span class="tc-step">Flashcards</span><span class="tc-step">Recap</span><span class="tc-step">Cheatsheet</span>
+        </div>
+        <div class="tc-foot">
+          <div class="tc-prog-track"><div class="tc-prog-fill" id="p1"></div></div>
+          <span class="tc-prog-label" id="l1">Not started</span>
+        </div>
+        <div class="tc-cta">Start topic →</div>
+      </a>
+
+      <a class="topic-card" href="topic-02-control-structures/index.html">
+        <div class="tc-num">Topic 2</div>
+        <div class="tc-title">Basic Control Structures</div>
+        <div class="tc-desc">Input handling, string indexing, boolean values, and logical operators (and / or / not). Take input, read characters, and combine conditions to make decisions.</div>
+        <div class="tc-arc">
+          <span class="tc-step">Motivation</span><span class="tc-step">Concept</span><span class="tc-step">Worked example</span>
+          <span class="tc-step">Practice</span><span class="tc-step">Flashcards</span><span class="tc-step">Recap</span><span class="tc-step">Cheatsheet</span>
+        </div>
+        <div class="tc-foot">
+          <div class="tc-prog-track"><div class="tc-prog-fill" id="p2"></div></div>
+          <span class="tc-prog-label" id="l2">Not started</span>
+        </div>
+        <div class="tc-cta">Start topic →</div>
+      </a>
+    </div>
+
+    <div class="course-foot">
+      Built from a Mastery Agent course brief · Interactive videos generated with ElevenLabs narration · Adaptive practice powered by 2-parameter-logistic Item Response Theory.<br>
+      Serve locally with <code>python -m http.server</code>, or deploy the folder as a static site.
+    </div>
+  </div>
+
+  <script>
+    // Each topic portal has 7 arc steps and stores completed ids in localStorage.
+    const TOTAL_STEPS = 7;
+    function showProgress(key, fillId, labelId) {
+      let done = 0;
+      try { const raw = localStorage.getItem(key); if (raw) done = new Set(JSON.parse(raw)).size; } catch (e) {}
+      const pct = Math.round((Math.min(done, TOTAL_STEPS) / TOTAL_STEPS) * 100);
+      document.getElementById(fillId).style.width = pct + "%";
+      document.getElementById(labelId).textContent = pct === 0 ? "Not started" : (pct === 100 ? "Complete ✓" : pct + "% complete");
+    }
+    showProgress("py-t1-progress", "p1", "l1");
+    showProgress("py-t2-progress", "p2", "l2");
+  </script>
+</body>
+</html>

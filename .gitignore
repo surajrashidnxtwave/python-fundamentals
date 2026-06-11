@@ -1,0 +1,14 @@
+# Secrets — never commit the real ElevenLabs key
+.env
+.env.*
+!.env.example
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+
+# Python
+__pycache__/
+*.pyc

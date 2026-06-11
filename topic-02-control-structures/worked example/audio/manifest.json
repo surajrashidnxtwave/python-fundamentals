@@ -1,0 +1,46 @@
+{
+  "segments": [
+    {
+      "id": "seg_01",
+      "scene": "title",
+      "file": "audio/seg_01.mp3",
+      "duration": 15.83
+    },
+    {
+      "id": "seg_02",
+      "scene": "code_grid",
+      "file": "audio/seg_02.mp3",
+      "duration": 20.98
+    },
+    {
+      "id": "seg_03",
+      "scene": "code_grid",
+      "file": "audio/seg_03.mp3",
+      "duration": 17.87
+    },
+    {
+      "id": "seg_04",
+      "scene": "code_grid",
+      "file": "audio/seg_04.mp3",
+      "duration": 23.72
+    },
+    {
+      "id": "seg_05",
+      "scene": "code_grid",
+      "file": "audio/seg_05.mp3",
+      "duration": 26.15
+    },
+    {
+      "id": "seg_06",
+      "scene": "code_live",
+      "file": "audio/seg_06.mp3",
+      "duration": 23.72
+    },
+    {
+      "id": "seg_07",
+      "scene": "recap",
+      "file": "audio/seg_07.mp3",
+      "duration": 31.61
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "topic": "Getting Started with Python",
+  "role": "recap",
+  "variant": "recap-video.key-takeaways",
+  "target_duration_seconds": 120,
+  "gate_title": "Everything in two minutes",
+  "gate_desc": "One quick pass over the three takeaways, with a final prediction to lock it in.",
+  "voice_settings": { "stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": true },
+  "segments": [
+    {
+      "id": "seg_01",
+      "kind": "narration",
+      "scene": "title",
+      "eyebrow": "Recap · Getting Started",
+      "heading": "You can now <em>store data and make decisions.</em>",
+      "sub": "A quick pass over everything you learned — then it's yours.",
+      "narration": "You've covered a lot. You can now store data in variables and compare values to make decisions — the foundation of all programming. Let's do one quick pass so it sticks.",
+      "est_seconds": 13
+    },
+    {
+      "id": "seg_02",
+      "kind": "narration",
+      "scene": "code_grid",
+      "eyebrow": "Takeaway 1 · Variables",
+      "caption": "A single <code>=</code> stores a value under a name.",
+      "code": [
+        { "text": "age = 21", "hl": true }
+      ],
+      "active_line": 0,
+      "expr": "age → <span class='res'>21</span>",
+      "narration": "First: a variable stores a value under a name, using a single equals sign. Age equals twenty-one puts twenty-one in the box called age. Read it right to left — value into name.",
+      "est_seconds": 15
+    },
+    {
+      "id": "seg_03",
+      "kind": "narration",
+      "scene": "code_grid",
+      "eyebrow": "Takeaway 2 · Data types",
+      "caption": "Four core types describe what a value <em>is</em>.",
+      "code": [
+        { "text": "21       # int" },
+        { "text": "4.99     # float" },
+        { "text": "'Alex'   # str" },
+        { "text": "True     # bool", "hl": true }
+      ],
+      "active_line": 3,
+      "narration": "Second: every value has a type. Whole numbers are ints, decimals are floats, text in quotes is a string, and True or False is a bool. Python tracks the type for you — you just write the value.",
+      "est_seconds": 16
+    },
+    {
+      "id": "seg_04",
+      "kind": "narration",
+      "scene": "code_grid",
+      "eyebrow": "Takeaway 3 · Comparisons",
+      "caption": "Comparison operators return <code>True</code> or <code>False</code>.",
+      "code": [
+        { "text": "7 > 3      # True", "hl": true },
+        { "text": "10 == 10   # True" },
+        { "text": "5 != 5     # False" }
+      ],
+      "active_line": 0,
+      "expr": "result type → <span class='res'>bool</span>",
+      "narration": "Third: comparison operators ask a question about two values and answer with a boolean. Greater-than, double-equals for equal, less-than, not-equals, and the or-equal versions. Each one gives back True or False.",
+      "est_seconds": 17
+    },
+    {
+      "id": "seg_05",
+      "kind": "interactive",
+      "widget": "predict",
+      "scene": "code_grid",
+      "eyebrow": "Last prediction",
+      "caption": "One final check before you go.",
+      "code": [
+        { "text": "score = 50" },
+        { "text": "score == 50", "hl": true }
+      ],
+      "prompt": "score = 50 — what does score == 50 give?",
+      "narration": "One final prediction. Score holds fifty. What does score double-equals fifty give you? Remember: two equals tests for equality. Choose, then reveal.",
+      "est_seconds": 12,
+      "config": {
+        "question": "score = 50 — what does score == 50 return?",
+        "options": ["True", "False", "50", "Error"],
+        "correct_index": 0,
+        "explanation": "score holds 50, and == tests equality. 50 == 50 is true, so the result is the boolean True."
+      }
+    },
+    {
+      "id": "seg_06",
+      "kind": "narration",
+      "scene": "recap",
+      "eyebrow": "The three takeaways",
+      "heading": "Keep these three",
+      "recap_points": [
+        "<strong>Variables</strong> store data — <code>age = 21</code> (one <code>=</code> assigns).",
+        "Every value has a <strong>type</strong>: <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>.",
+        "<strong>Comparisons</strong> return <code>True</code>/<code>False</code> — and <code>==</code> tests, <code>=</code> sets."
+      ],
+      "narration": "And that's the whole toolkit. Variables store data with a single equals. Every value has a type — int, float, string, or bool. And comparisons return True or False, with one equals to set and two to test. You're ready — go put it to work in the practice session.",
+      "est_seconds": 25
+    }
+  ]
+}

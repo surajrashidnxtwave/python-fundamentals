@@ -1,0 +1,143 @@
+{
+  "topic": "Basic Control Structures",
+  "role": "concept-explainer",
+  "variant": "concept-explainer.whiteboard",
+  "target_duration_seconds": 180,
+  "learning_objective": "Read user input, access string characters by index, evaluate boolean comparisons, and combine conditions with and/or/not.",
+  "gate_title": "Input, indexing & boolean logic",
+  "gate_desc": "A 3-minute walk-through of the four pieces, with two spots where you predict the answer yourself.",
+  "voice_settings": { "stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": true },
+  "segments": [
+    {
+      "id": "seg_01",
+      "kind": "narration",
+      "scene": "title",
+      "eyebrow": "Concept · Basic Control Structures",
+      "heading": "Four pieces that make programs <em>respond.</em>",
+      "sub": "Take input, read characters, ask true-or-false questions, and combine them to make decisions.",
+      "narration": "Programs get interesting when they respond to people. We'll build that from four pieces: reading input from a user, picking characters out of text, asking true-or-false questions, and combining those questions to make decisions. Let's take them one at a time.",
+      "est_seconds": 19
+    },
+    {
+      "id": "seg_02",
+      "kind": "narration",
+      "scene": "code_grid",
+      "eyebrow": "1 · Input",
+      "caption": "<code>input()</code> pauses the program and waits for the user to type.",
+      "code": [
+        { "text": "name = input('Your name: ')", "hl": true }
+      ],
+      "active_line": 0,
+      "expr": "if the user types Alice → name holds <span class='res'>'Alice'</span>",
+      "narration": "First, input. When Python reaches the input function, it stops and waits. The program freezes until the user types something and presses enter. Whatever they type comes back as a string, which we store in a variable. So if the user types Alice, the variable name now holds the text Alice.",
+      "est_seconds": 22
+    },
+    {
+      "id": "seg_03",
+      "kind": "narration",
+      "scene": "code_grid",
+      "eyebrow": "2 · String indexing",
+      "caption": "Each character has a position, starting at <strong>0</strong>.",
+      "code": [
+        { "text": "name = 'Alice'" },
+        { "text": "first = name[0]", "hl": true }
+      ],
+      "active_line": 1,
+      "grid": { "word": "Alice", "reveal_index": true, "highlight": [0], "pointer": 0 },
+      "expr": "name[0] → <span class='res'>'A'</span>",
+      "narration": "Second, indexing. A string is a row of characters, and each one sits at a numbered position starting from zero. To grab a single character, put its index in square brackets. name, bracket, zero, gives capital A — the first letter. That's how a program reaches into text and pulls out exactly one piece.",
+      "est_seconds": 22
+    },
+    {
+      "id": "seg_04",
+      "kind": "interactive",
+      "widget": "predict",
+      "scene": "code_grid",
+      "eyebrow": "Quick check",
+      "caption": "Negative indices count from the end — what is <code>name[-1]</code>?",
+      "code": [
+        { "text": "name = 'Alice'" },
+        { "text": "last = name[-1]", "hl": true }
+      ],
+      "active_line": 1,
+      "grid": { "word": "Alice", "reveal_index": true, "reveal_negative": true, "highlight": [], "walk_from_end": true },
+      "prompt": "What does name[-1] return?",
+      "narration": "Quick check before we move on. Negative indices count from the end. Without running it, what does name, bracket, minus one give you? Pick your answer, then reveal.",
+      "est_seconds": 11,
+      "config": {
+        "word": "Alice",
+        "question": "name = 'Alice' — what is name[-1] ?",
+        "options": ["'A'", "'e'", "'c'", "'l'"],
+        "correct_index": 1,
+        "reveal_highlight": [4],
+        "explanation": "Negative indices count from the end: -1 is the last character. name[-1] is 'e'."
+      }
+    },
+    {
+      "id": "seg_05",
+      "kind": "narration",
+      "scene": "code_grid",
+      "eyebrow": "3 · Booleans & comparisons",
+      "caption": "Comparisons answer a yes/no question with <code>True</code> or <code>False</code>.",
+      "code": [
+        { "text": "5 > 3       # greater than  → True", "hl": true },
+        { "text": "2 == 2      # equal to      → True" },
+        { "text": "4 < 1       # less than     → False" }
+      ],
+      "active_line": 0,
+      "narration": "Third, booleans. A boolean is a value that's either True or False — Python's way of answering a yes-or-no question. Comparison operators produce them. Five greater than three is True. Two equals two — written with a double equals — is True. Four less than one is False. These two words, True and False, are what let a program decide anything at all.",
+      "est_seconds": 26
+    },
+    {
+      "id": "seg_06",
+      "kind": "narration",
+      "scene": "code_grid",
+      "eyebrow": "4 · Logical operators",
+      "caption": "<code>and</code>, <code>or</code>, <code>not</code> combine yes/no answers.",
+      "code": [
+        { "text": "True and False   # both?    → False", "hl": true },
+        { "text": "True or False    # either?  → True" },
+        { "text": "not True         # flip     → False" }
+      ],
+      "active_line": 0,
+      "narration": "Fourth, logical operators. Real decisions often depend on more than one condition, so we combine booleans with three words. And is True only when both sides are true. Or is True when at least one side is true. And not simply flips a value — not True becomes False. With these you can express conditions like: the name starts with A and is longer than three characters.",
+      "est_seconds": 28
+    },
+    {
+      "id": "seg_07",
+      "kind": "interactive",
+      "widget": "predict",
+      "scene": "code_grid",
+      "eyebrow": "Quick check",
+      "caption": "Evaluate both halves in your head first.",
+      "code": [
+        { "text": "x = 5" },
+        { "text": "x > 3 and x < 10", "hl": true }
+      ],
+      "prompt": "If x is 5, what is x > 3 and x < 10?",
+      "narration": "One more check. Suppose x is five. What does x greater than three, and, x less than ten evaluate to? Think through both halves, then choose.",
+      "est_seconds": 12,
+      "config": {
+        "question": "x = 5 — what is (x > 3 and x < 10) ?",
+        "options": ["True", "False", "Error", "5"],
+        "correct_index": 0,
+        "explanation": "x > 3 is True (5 > 3) and x < 10 is True (5 < 10). 'and' needs both true, so the result is True."
+      }
+    },
+    {
+      "id": "seg_08",
+      "kind": "narration",
+      "scene": "recap",
+      "eyebrow": "Recap",
+      "heading": "The four pieces",
+      "recap_points": [
+        "<code>input()</code> pauses and returns what the user types — always a <strong>string</strong>.",
+        "<code>s[0]</code> reads a character by position; <code>s[-1]</code> counts from the end.",
+        "<strong>Comparisons</strong> (<code>==</code>, <code>&gt;</code>, <code>&lt;</code>) return <code>True</code> or <code>False</code>.",
+        "<code>and</code> / <code>or</code> / <code>not</code> combine those answers into decisions."
+      ],
+      "narration": "Let's pull it together. Input pauses and hands you what the user typed, always as a string. Indexing reads a character by its position, counting from zero, or from the end with negatives. Comparisons return True or False. And the logical operators — and, or, not — combine those answers into real decisions. Next, you'll see all four working together in a single program.",
+      "est_seconds": 26
+    }
+  ]
+}

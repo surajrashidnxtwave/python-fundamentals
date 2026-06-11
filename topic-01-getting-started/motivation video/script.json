@@ -1,0 +1,70 @@
+{
+  "topic": "Getting Started with Python",
+  "role": "motivation",
+  "variant": "motivation-video.real-world-app",
+  "target_duration_seconds": 90,
+  "gate_title": "Why learn to program?",
+  "gate_desc": "A 90-second hook: how every app you touch is built from two simple ideas — remembering data and comparing it to make decisions.",
+  "voice_settings": { "stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": true },
+  "segments": [
+    {
+      "id": "seg_01",
+      "kind": "narration",
+      "scene": "title",
+      "eyebrow": "Getting Started with Python",
+      "heading": "Every app is just <em>data and decisions.</em>",
+      "sub": "Your score in a game. Your age on a form. Behind the scenes, a program is remembering values and comparing them.",
+      "narration": "Think about any app you use. A game tracks your score. A sign-up form checks your age. A login screen decides if your password matches. Underneath all of it, a program is doing just two things: remembering pieces of data, and comparing them to make decisions. That's where programming begins.",
+      "est_seconds": 19
+    },
+    {
+      "id": "seg_02",
+      "kind": "narration",
+      "scene": "code_grid",
+      "eyebrow": "Remembering data",
+      "caption": "A <strong>variable</strong> is a labelled box that holds a value.",
+      "code": [
+        { "text": "score = 0", "hl": true },
+        { "text": "name = 'Alex'" }
+      ],
+      "active_line": 0,
+      "narration": "First, remembering. A program stores a value in a variable — think of it as a labelled box. Here the box called score holds zero, and the box called name holds the text Alex. Whenever the program needs that value again, it just uses the label.",
+      "est_seconds": 17
+    },
+    {
+      "id": "seg_03",
+      "kind": "narration",
+      "scene": "code_grid",
+      "eyebrow": "Making decisions",
+      "caption": "Comparing two values gives a yes-or-no answer: <code>True</code> or <code>False</code>.",
+      "code": [
+        { "text": "score = 95" },
+        { "text": "score >= 90", "hl": true }
+      ],
+      "active_line": 1,
+      "expr": "score >= 90 → <span class='res'>True</span>",
+      "narration": "Second, deciding. The program compares values. Is the score ninety or above? That question has a yes-or-no answer — in Python, True or False. A score of ninety-five gives True, so the app shows the top grade. Change the value and the decision changes with it.",
+      "est_seconds": 18
+    },
+    {
+      "id": "seg_04",
+      "kind": "narration",
+      "scene": "title",
+      "eyebrow": "The foundation",
+      "heading": "Store a value. Compare it. <em>React.</em>",
+      "sub": "Master these and you can already build something that responds to the real world.",
+      "narration": "Store a value, compare it, react. That simple loop is the foundation under spreadsheets, games, websites — everything. And it's the very first thing you'll learn to write yourself.",
+      "est_seconds": 15
+    },
+    {
+      "id": "seg_05",
+      "kind": "narration",
+      "scene": "title",
+      "eyebrow": "Let's begin",
+      "heading": "Variables, types, and comparisons — <em>let's build them.</em>",
+      "sub": "By the end of this topic you'll write a small program that stores data and makes a real decision.",
+      "narration": "So let's learn the building blocks: how to make variables, what kinds of data they can hold, and how to compare them. Stick with it, and by the end you'll write a small program that stores data and makes a real decision. Let's get started.",
+      "est_seconds": 16
+    }
+  ]
+}

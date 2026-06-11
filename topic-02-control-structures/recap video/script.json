@@ -1,0 +1,98 @@
+{
+  "topic": "Basic Control Structures",
+  "role": "recap",
+  "variant": "recap-video.key-takeaways",
+  "target_duration_seconds": 120,
+  "gate_title": "Everything in two minutes",
+  "gate_desc": "One quick pass over the five takeaways, with a final prediction to lock it in.",
+  "voice_settings": { "stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": true },
+  "segments": [
+    {
+      "id": "seg_01",
+      "kind": "narration",
+      "scene": "title",
+      "eyebrow": "Recap · Basic Control Structures",
+      "heading": "You can now make a program <em>respond.</em>",
+      "sub": "A quick pass over everything you learned — then it's yours.",
+      "narration": "You've covered a lot. You can now take input from a user, reach into strings, and use boolean logic to make decisions. Let's do one quick pass so it all sticks.",
+      "est_seconds": 13
+    },
+    {
+      "id": "seg_02",
+      "kind": "narration",
+      "scene": "code_grid",
+      "eyebrow": "Takeaway 1 · Input",
+      "caption": "<code>input()</code> pauses and returns a <strong>string</strong>.",
+      "code": [
+        { "text": "name = input('Your name: ')", "hl": true }
+      ],
+      "active_line": 0,
+      "expr": "user types Alice → name = <span class='res'>'Alice'</span>",
+      "narration": "First: input pauses the program and waits for the user. Whatever they type comes back as a string, stored in a variable. It always returns text — even if they type digits.",
+      "est_seconds": 15
+    },
+    {
+      "id": "seg_03",
+      "kind": "narration",
+      "scene": "grid",
+      "eyebrow": "Takeaway 2 · Indexing",
+      "caption": "Characters are numbered from <strong>0</strong>; negatives count from the end.",
+      "grid": { "word": "Alice", "reveal_index": true, "reveal_negative": true, "highlight": [0], "pointer": 0, "walk_from_end": true },
+      "expr": "s[0] → <span class='res'>'A'</span>,  s[-1] → <span class='res'>'e'</span>",
+      "narration": "Second: strings are indexed, starting at zero. s of zero is the first character. And negative numbers count from the end — minus one is always the last character, no matter how long the string is.",
+      "est_seconds": 16
+    },
+    {
+      "id": "seg_04",
+      "kind": "narration",
+      "scene": "code_grid",
+      "eyebrow": "Takeaway 3 & 4 · Booleans & logic",
+      "caption": "Comparisons return <code>True</code>/<code>False</code>; <code>and</code>/<code>or</code>/<code>not</code> combine them.",
+      "code": [
+        { "text": "5 > 3            # True", "hl": true },
+        { "text": "x > 3 and x < 10 # both must hold" },
+        { "text": "not True         # False" }
+      ],
+      "active_line": 0,
+      "narration": "Third and fourth: comparisons like greater-than and double-equals return True or False. And the logical operators combine them — and needs both sides true, or needs just one, and not flips the value. Together they express any condition you need.",
+      "est_seconds": 18
+    },
+    {
+      "id": "seg_05",
+      "kind": "interactive",
+      "widget": "predict",
+      "scene": "code_grid",
+      "eyebrow": "Last prediction",
+      "caption": "One final check before you go.",
+      "code": [
+        { "text": "is_open = False" },
+        { "text": "not is_open", "hl": true }
+      ],
+      "prompt": "is_open = False — what is not is_open?",
+      "narration": "One final prediction. is_open holds False. What does not is_open give you? Remember, not flips the value. Choose, then reveal.",
+      "est_seconds": 12,
+      "config": {
+        "question": "is_open = False — what is (not is_open) ?",
+        "options": ["True", "False", "Error", "None"],
+        "correct_index": 0,
+        "explanation": "not flips a boolean. is_open is False, so not is_open is True."
+      }
+    },
+    {
+      "id": "seg_06",
+      "kind": "narration",
+      "scene": "recap",
+      "eyebrow": "The five takeaways",
+      "heading": "Keep these five",
+      "recap_points": [
+        "<code>input()</code> pauses and returns what the user types — always a <strong>string</strong>.",
+        "Strings are indexed from <strong>0</strong>; <code>s[-1]</code> counts from the end.",
+        "<code>True</code> and <code>False</code> are the two <strong>boolean</strong> values.",
+        "Comparisons (<code>==</code>, <code>&gt;</code>, <code>&lt;</code>) return a boolean.",
+        "<code>and</code> / <code>or</code> / <code>not</code> combine booleans into decisions."
+      ],
+      "narration": "And that's the whole toolkit. Input pauses and returns a string. Strings are indexed from zero, with negatives counting from the end. True and False are the boolean values. Comparisons return a boolean. And and, or, and not combine those booleans into decisions. You're ready — go put it to work in the practice session.",
+      "est_seconds": 27
+    }
+  ]
+}
